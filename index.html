@@ -147,18 +147,22 @@
     if (!document.getElementById("ok").checked) return showError("Zet een vinkje bij 'contact opnemen mag'.");
 
     const data = new FormData(form);
-    const keuzes = data.getAll("Interesse");
-    data.delete("Interesse");
-    data.append("Interesse", keuzes.length ? keuzes.join(", ") : "Nog niets gekozen");
-    data.append("_replyto", email);
+    const payload = {
+      naam, email,
+      telefoon: data.get("Telefoon") || "",
+      interesse: data.getAll("Interesse"),
+      bericht: data.get("Bericht") || "",
+      workshop: data.get("Workshop") || "",
+      _honey: data.get("_honey") || ""
+    };
 
     btn.disabled = true; btn.textContent = "Even geduld…";
     try {
-      const res = await fetch("https://formsubmit.co/ajax/" + MAIL, {
-        method: "POST", headers: { "Accept": "application/json" }, body: data
+      const res = await fetch("/api/aanmelding", {
+        method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload)
       });
       const out = await res.json().catch(() => ({}));
-      if (!res.ok || String(out.success) === "false") throw new Error(out.message || "fout");
+      if (!res.ok || !out.ok) throw new Error(out.message || "fout");
       form.style.display = "none";
       document.getElementById("thanks").style.display = "block";
     } catch (x) {

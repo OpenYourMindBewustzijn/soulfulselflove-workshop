@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Soulful Selflove – Workshop Rebuild Amsterdam</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f7f1ea;
+    --card: #fffdfa;
+    --ink: #3b2f2a;
+    --soft: #7a6a62;
+    --accent: #b5654a;
+    --accent-dark: #8f4a34;
+    --line: #e6d9cc;
+    --sage: #8a9a7b;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Nunito Sans", system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.55;
+    font-size: 17px;
+  }
+  .wrap { max-width: 560px; margin: 0 auto; padding: 28px 18px 48px; }
+  header { text-align: center; margin-bottom: 22px; }
+  .brand {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 40px; font-weight: 600; margin: 0; letter-spacing: .5px;
+  }
+  .tag { color: var(--accent); font-weight: 700; letter-spacing: 2px; text-transform: uppercase; font-size: 12px; margin-top: 4px; }
+  .intro { color: var(--soft); margin: 14px 0 0; }
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 18px;
+    padding: 24px 20px; box-shadow: 0 6px 24px rgba(59,47,42,.06);
+  }
+  label { display: block; font-weight: 700; margin: 18px 0 6px; }
+  label:first-of-type { margin-top: 0; }
+  .hint { font-weight: 400; color: var(--soft); font-size: 14px; }
+  input[type=text], input[type=email], input[type=tel], textarea {
+    width: 100%; padding: 13px 14px; font: inherit; color: var(--ink);
+    border: 1.5px solid var(--line); border-radius: 12px; background: #fff;
+  }
+  input:focus, textarea:focus { outline: none; border-color: var(--accent); }
+  textarea { min-height: 110px; resize: vertical; }
+  .options { display: grid; gap: 10px; margin-top: 4px; }
+  .opt {
+    display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px;
+    border: 1.5px solid var(--line); border-radius: 12px; cursor: pointer; font-weight: 400; margin: 0;
+    background: #fff;
+  }
+  .opt:has(input:checked) { border-color: var(--accent); background: #fbf1ec; }
+  .opt input { margin-top: 4px; accent-color: var(--accent); width: 18px; height: 18px; flex: none; }
+  .opt b { display: block; }
+  .opt span { color: var(--soft); font-size: 14px; }
+  .consent { display: flex; gap: 10px; align-items: flex-start; font-weight: 400; font-size: 15px; margin-top: 20px; }
+  .consent input { margin-top: 4px; accent-color: var(--accent); width: 18px; height: 18px; flex: none; }
+  button {
+    width: 100%; margin-top: 22px; padding: 15px; font: inherit; font-weight: 700; font-size: 18px;
+    color: #fff; background: var(--accent); border: 0; border-radius: 999px; cursor: pointer;
+  }
+  button:hover { background: var(--accent-dark); }
+  button:disabled { opacity: .6; cursor: wait; }
+  .error { color: #a3341f; margin-top: 12px; display: none; }
+  .thanks { display: none; text-align: center; padding: 10px 4px; }
+  .thanks h2 { font-family: "Cormorant Garamond", serif; font-size: 32px; margin: 6px 0 8px; }
+  .heart { font-size: 40px; color: var(--accent); }
+  footer { text-align: center; color: var(--soft); font-size: 14px; margin-top: 24px; }
+  footer a { color: var(--accent-dark); }
+  .hp { position: absolute; left: -9999px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1 class="brand">Soulful Selflove</h1>
+    <div class="tag">Workshop Rebuild · Amsterdam</div>
+    <p class="intro">Fijn dat je er was! Wil je meer weten of iets met ons doen? Vul dit korte formulier in. Wij nemen contact met je op.</p>
+  </header>
+
+  <div class="card">
+    <form id="form" novalidate>
+      <input type="hidden" name="_subject" value="Nieuwe aanmelding – Workshop Rebuild Amsterdam">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_captcha" value="false">
+      <input type="hidden" name="Workshop" value="Rebuild Amsterdam – 28 november 2026">
+      <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off">
+
+      <label for="naam">Je naam</label>
+      <input type="text" id="naam" name="Naam" required autocomplete="name">
+
+      <label for="email">Je e-mailadres</label>
+      <input type="email" id="email" name="email" required autocomplete="email">
+
+      <label for="tel">Je telefoonnummer <span class="hint">(mag ook leeg)</span></label>
+      <input type="tel" id="tel" name="Telefoon" autocomplete="tel">
+
+      <label>Waar wil je meer over weten? <span class="hint">(kies wat je wilt)</span></label>
+      <div class="options">
+        <label class="opt"><input type="checkbox" name="Interesse" value="1-op-1 coaching"><div><b>1-op-1 coaching</b><span>Op maat, met aandacht voor jou</span></div></label>
+        <label class="opt"><input type="checkbox" name="Interesse" value="Online traject"><div><b>Online traject</b><span>Een half jaar samen, gewoon vanuit huis</span></div></label>
+        <label class="opt"><input type="checkbox" name="Interesse" value="One Day Retreat"><div><b>One Day Retreat</b><span>Een middag rust en ruimte in Nootdorp</span></div></label>
+        <label class="opt"><input type="checkbox" name="Interesse" value="Retreat"><div><b>Retreat</b><span>Een paar dagen weg om écht op te laden</span></div></label>
+      </div>
+
+      <label for="bericht">Wil je nog iets kwijt? <span class="hint">(mag ook leeg)</span></label>
+      <textarea id="bericht" name="Bericht" placeholder="Een vraag, een wens, of hoe je de workshop vond…"></textarea>
+
+      <label class="consent"><input type="checkbox" id="ok" name="Toestemming" value="Ja, contact opnemen mag" required>
+        <span>Ja, Soulful Selflove mag contact met mij opnemen.</span></label>
+
+      <button type="submit" id="btn">Verstuur</button>
+      <p class="error" id="err"></p>
+    </form>
+
+    <div class="thanks" id="thanks">
+      <div class="heart">♥</div>
+      <h2>Dankjewel!</h2>
+      <p>We hebben je bericht ontvangen. Je hoort snel van ons.<br>Liefs, Wendy &amp; Karima</p>
+    </div>
+  </div>
+
+  <footer>
+    Soulful Selflove · <a href="mailto:info@soulfulselflove.com">info@soulfulselflove.com</a>
+  </footer>
+</div>
+
+<script>
+  const MAIL = "info@soulfulselflove.com";
+  const form = document.getElementById("form");
+  const err = document.getElementById("err");
+  const btn = document.getElementById("btn");
+
+  function showError(msg) { err.textContent = msg; err.style.display = "block"; }
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    err.style.display = "none";
+    const naam = form.Naam.value.trim();
+    const email = form.email.value.trim();
+    if (!naam) return showError("Vul je naam in.");
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return showError("Vul een goed e-mailadres in.");
+    if (!document.getElementById("ok").checked) return showError("Zet een vinkje bij 'contact opnemen mag'.");
+
+    const data = new FormData(form);
+    const keuzes = data.getAll("Interesse");
+    data.delete("Interesse");
+    data.append("Interesse", keuzes.length ? keuzes.join(", ") : "Nog niets gekozen");
+    data.append("_replyto", email);
+
+    btn.disabled = true; btn.textContent = "Even geduld…";
+    try {
+      const res = await fetch("https://formsubmit.co/ajax/" + MAIL, {
+        method: "POST", headers: { "Accept": "application/json" }, body: data
+      });
+      const out = await res.json().catch(() => ({}));
+      if (!res.ok || String(out.success) === "false") throw new Error(out.message || "fout");
+      form.style.display = "none";
+      document.getElementById("thanks").style.display = "block";
+    } catch (x) {
+      showError("Versturen lukte niet. Probeer het nog eens, of mail ons op " + MAIL + ".");
+      btn.disabled = false; btn.textContent = "Verstuur";
+    }
+  });
+</script>
+</body>
+</html>

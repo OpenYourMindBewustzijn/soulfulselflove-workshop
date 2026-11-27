@@ -112,6 +112,13 @@
         <label class="opt"><input type="checkbox" name="Interesse" value="Retreat"><div><b>Retreat</b><span>Een paar dagen weg om écht op te laden</span></div></label>
       </div>
 
+      <label>Hoe wil je het volgen?</label>
+      <div class="options">
+        <label class="opt"><input type="radio" name="Route" value="Particulier"><div><b>Particulier</b><span>Je regelt het zelf</span></div></label>
+        <label class="opt"><input type="radio" name="Route" value="Via YFOEX – Rebuild (gedupeerd toeslagenaffaire)"><div><b>Via YFOEX – Rebuild</b><span>Als je gedupeerd bent door de toeslagenaffaire</span></div></label>
+        <label class="opt"><input type="radio" name="Route" value="Weet ik nog niet"><div><b>Weet ik nog niet</b><span>We kijken samen wat past</span></div></label>
+      </div>
+
       <label for="bericht">Wil je nog iets kwijt? <span class="hint">(mag ook leeg)</span></label>
       <textarea id="bericht" name="Bericht" placeholder="Een vraag, een wens, of hoe je de workshop vond…"></textarea>
 
@@ -156,7 +163,7 @@
     const payload = {
       naam, email,
       telefoon: data.get("Telefoon") || "",
-      interesse: data.getAll("Interesse"),
+      interesse: data.getAll("Interesse").concat(data.get("Route") ? ["Route: " + data.get("Route")] : []),
       bericht: data.get("Bericht") || "",
       workshop: data.get("Workshop") || "",
       _honey: data.get("_honey") || ""

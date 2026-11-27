@@ -80,7 +80,7 @@
     <img src="/foto.jpg" alt="Wendy en Karima van Soulful Selflove" style="width:150px;height:150px;object-fit:cover;border-radius:50%;display:block;margin:0 auto 14px;border:4px solid #fffdfa;box-shadow:0 6px 20px rgba(59,47,42,.12)">
     <h1 class="brand">Soulful Selflove</h1>
     <div class="tag">Workshop Rebuild · Amsterdam</div>
-    <p class="intro">Fijn dat je er was! Wil je meer weten of iets met ons doen? Vul dit korte formulier in. Wij nemen contact met je op.</p>
+    <p class="intro">Fijn dat je er was! Wil je meer weten of een persoonlijk gesprek? Vul dit korte formulier in. Wij nemen contact met je op.</p>
   </header>
 
   <div style="margin:0 0 22px;text-align:center">
@@ -101,8 +101,8 @@
       <label for="email">Je e-mailadres</label>
       <input type="email" id="email" name="email" required autocomplete="email">
 
-      <label for="tel">Je telefoonnummer <span class="hint">(mag ook leeg)</span></label>
-      <input type="tel" id="tel" name="Telefoon" autocomplete="tel">
+      <label for="tel">Je telefoonnummer</label>
+      <input type="tel" id="tel" name="Telefoon" required autocomplete="tel">
 
       <label>Waar wil je meer over weten? <span class="hint">(kies wat je wilt)</span></label>
       <div class="options">
@@ -149,6 +149,7 @@
     const email = form.email.value.trim();
     if (!naam) return showError("Vul je naam in.");
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return showError("Vul een goed e-mailadres in.");
+    if (form.Telefoon.value.replace(/[^0-9]/g,"").length < 9) return showError("Vul je telefoonnummer in.");
     if (!document.getElementById("ok").checked) return showError("Zet een vinkje bij 'contact opnemen mag'.");
 
     const data = new FormData(form);
